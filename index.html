@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Karl Josefsson — Resume</title>
+<meta name="description" content="Resume of Karl Josefsson, Engineer and Entrepreneur.">
+<style>
+  :root {
+    --bg: #f5f5f4;
+    --fg: #1c1917;
+    --accent: #1c1917;
+    --muted: #78716c;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+  header {
+    padding: 1.25rem 1.5rem;
+    background: var(--card);
+    border-bottom: 1px solid #e7e5e4;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .title { display: flex; flex-direction: column; }
+  .title h1 { margin: 0; font-size: 1.1rem; font-weight: 600; letter-spacing: 0.01em; }
+  .title span { color: var(--muted); font-size: 0.85rem; margin-top: 2px; }
+  .actions { display: flex; gap: 0.5rem; }
+  a.btn {
+    display: inline-block;
+    padding: 0.55rem 1rem;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+  a.btn.secondary {
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid #d6d3d1;
+  }
+  a.btn:hover { opacity: 0.85; }
+  main {
+    flex: 1;
+    padding: 1rem;
+    display: flex;
+  }
+  .pdf-frame {
+    flex: 1;
+    width: 100%;
+    min-height: 80vh;
+    border: 1px solid #e7e5e4;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .mobile-fallback {
+    display: none;
+    text-align: center;
+    padding: 3rem 1.5rem;
+    background: var(--card);
+    border: 1px solid #e7e5e4;
+    border-radius: 8px;
+  }
+  .mobile-fallback p { color: var(--muted); margin: 0 0 1.25rem; }
+  footer {
+    padding: 1rem 1.5rem;
+    color: var(--muted);
+    font-size: 0.8rem;
+    text-align: center;
+  }
+  @media (max-width: 720px) {
+    .pdf-frame { display: none; }
+    .mobile-fallback { display: block; }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="title">
+      <h1>Karl Josefsson</h1>
+      <span>Engineer &middot; Entrepreneur</span>
+    </div>
+    <div class="actions">
+      <a class="btn secondary" href="resume.pdf" target="_blank" rel="noopener">Open PDF</a>
+      <a class="btn" href="resume.pdf" download>Download</a>
+    </div>
+  </header>
+  <main>
+    <object class="pdf-frame" data="resume.pdf" type="application/pdf">
+      <div class="mobile-fallback">
+        <p>Your browser can't preview the PDF inline.</p>
+        <a class="btn" href="resume.pdf" download>Download Resume</a>
+      </div>
+    </object>
+    <div class="mobile-fallback">
+      <p>Tap below to view the resume.</p>
+      <a class="btn" href="resume.pdf">Open Resume PDF</a>
+    </div>
+  </main>
+  <footer>
+    &copy; Karl Josefsson
+  </footer>
+</body>
+</html>
